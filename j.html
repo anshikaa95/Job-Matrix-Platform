@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Skill Matrix Board</title>
+    <link rel="stylesheet" href="j.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Job Skill Matrix Board</h1>
+            <p>Map candidate skills against job requirements in real-time</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('candidates')">Candidate Profiles</button>
+            <button class="tab" onclick="switchTab('requirements')">Job Requirements</button>
+            <button class="tab" onclick="switchTab('matrix')">Skill Matrix</button>
+            <button class="tab" onclick="switchTab('reports')">Reports</button>
+        </div>
+
+        <div class="content">
+            <!-- Candidate Profiles Tab -->
+            <div id="candidates" class="tab-content active">
+                <h2>Add Candidate Profile</h2>
+                <form id="candidateForm">
+                    <div class="form-group">
+                        <label>Candidate Name</label>
+                        <input type="text" id="candidateName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="candidateEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Years of Experience</label>
+                        <input type="number" id="candidateExp" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Skills (Add skill name and proficiency level)</label>
+                        <div id="skillsContainer"></div>
+                        <button type="button" class="btn btn-secondary" onclick="addSkillInput()">+ Add Skill</button>
+                    </div>
+                    <div class="form-group">
+                        <label>Certifications (comma-separated)</label>
+                        <input type="text" id="candidateCerts" placeholder="AWS Certified, PMP, Scrum Master">
+                    </div>
+                    <button type="submit" class="btn">Save Candidate</button>
+                </form>
+
+                <h2 style="margin-top: 40px;">Candidate List</h2>
+                <div id="candidateList"></div>
+            </div>
+
+            <!-- Job Requirements Tab -->
+            <div id="requirements" class="tab-content">
+                <h2>Define Job Requirements</h2>
+                <form id="jobForm">
+                    <div class="form-group">
+                        <label>Job Title</label>
+                        <input type="text" id="jobTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Required Skills (Add skill name and minimum proficiency level)</label>
+                        <div id="reqSkillsContainer"></div>
+                        <button type="button" class="btn btn-secondary" onclick="addReqSkillInput()">+ Add Required Skill</button>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Certifications (comma-separated)</label>
+                        <input type="text" id="jobCerts" placeholder="AWS Certified, PMP">
+                    </div>
+                    <div class="form-group">
+                        <label>Minimum Experience (years)</label>
+                        <input type="number" id="jobMinExp" min="0" required>
+                    </div>
+                    <button type="submit" class="btn">Save Job Requirements</button>
+                </form>
+
+                <div id="jobRequirementDisplay" style="margin-top: 30px;"></div>
+            </div>
+
+            <!-- Skill Matrix Tab -->
+            <div id="matrix" class="tab-content">
+                <h2>Skill Matrix Visualization</h2>
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color match-full"></div>
+                        <span>Full Match</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color match-partial"></div>
+                        <span>Partial Match</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color match-exceed"></div>
+                        <span>Exceeds Requirement</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color match-none"></div>
+                        <span>Missing/Below Required</span>
+                    </div>
+                </div>
+                <div class="matrix-container">
+                    <div id="matrixDisplay"></div>
+                </div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div id="reports" class="tab-content">
+                <h2>Hiring Reports & Analytics</h2>
+                <div id="reportDisplay"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="j.js"></script>
+</body>
+</html>
